@@ -19,9 +19,9 @@ package walkingkooka.datetime;
 
 import walkingkooka.ToStringBuilder;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.DelimiterStringImmutableList;
 import walkingkooka.collect.list.HasCsvStringList;
 import walkingkooka.collect.list.HasTsvStringList;
+import walkingkooka.collect.list.ImmutableList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.TsvStringList;
@@ -392,17 +392,17 @@ public final class DateTimeSymbols implements HasDateTimeSymbols,
 
     @Override
     public CsvStringList csvStringList() {
-        return toStringList(CsvStringList.EMPTY);
+        return this.toStringList(CsvStringList.EMPTY);
     }
 
     // HasTsvStringList.................................................................................................
 
     @Override
     public TsvStringList tsvStringList() {
-        return toStringList(TsvStringList.EMPTY);
+        return this.toStringList(TsvStringList.EMPTY);
     }
 
-    private <T extends DelimiterStringImmutableList> T toStringList(final T empty) {
+    private <T extends ImmutableList<String>> T toStringList(final T empty) {
         return (T) (
             empty.concat(
                 toCsvOrTsvString(
@@ -434,7 +434,7 @@ public final class DateTimeSymbols implements HasDateTimeSymbols,
     }
 
     private static String toCsvOrTsvString(final List<String> strings,
-                                           final DelimiterStringImmutableList empty) {
+                                           final ImmutableList<String> empty) {
         return (
             (HasText) (
                 empty.setElements(strings)
