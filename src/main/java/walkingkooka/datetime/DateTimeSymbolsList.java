@@ -113,12 +113,15 @@ public final class DateTimeSymbolsList extends AbstractList<DateTimeSymbols>
     @Override
     public DateTimeSymbolsList subList(final int from,
                                        final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceDateTimeSymbols(
-                this.list.subList(
-                    from,
-                    to
+        return (DateTimeSymbolsList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceDateTimeSymbols(
+                    this.list.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
