@@ -23,6 +23,7 @@ import walkingkooka.collect.list.DelimiterStringImmutableList;
 import walkingkooka.collect.list.HasCsvStringList;
 import walkingkooka.collect.list.HasTsvStringList;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.props.HasProperties;
 import walkingkooka.props.Properties;
@@ -89,7 +90,7 @@ public final class DateTimeSymbols implements HasDateTimeSymbols,
     public static DateTimeSymbols fromCsvStringList(final CsvStringList csvStringList) {
         Objects.requireNonNull(csvStringList, "csvStringList");
 
-        return fromDelimiterStringImmutableList(
+        return fromStringLikeList(
             csvStringList,
             CsvStringList::parse
         );
@@ -98,14 +99,14 @@ public final class DateTimeSymbols implements HasDateTimeSymbols,
     public static DateTimeSymbols fromTsvStringList(final TsvStringList tsvStringList) {
         Objects.requireNonNull(tsvStringList, "tsvStringList");
 
-        return fromDelimiterStringImmutableList(
+        return fromStringLikeList(
             tsvStringList,
             TsvStringList::parse
         );
     }
 
-    private static <T extends DelimiterStringImmutableList> DateTimeSymbols fromDelimiterStringImmutableList(final T list,
-                                                                                                             final Function<String, T> componentParser) {
+    private static <T extends StringLikeList> DateTimeSymbols fromStringLikeList(final T list,
+                                                                                 final Function<String, T> componentParser) {
         final int tokenCount = list.size();
         if (5 != tokenCount) {
             throw new IllegalArgumentException("Expected 5 tokens but got " + tokenCount);
