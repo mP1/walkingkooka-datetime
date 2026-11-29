@@ -74,12 +74,15 @@ public final class LocalTimeList extends AbstractList<LocalTime>
     @Override
     public LocalTimeList subList(final int from,
                                  final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceTimes(
-                this.times.subList(
-                    from,
-                    to
+        return (LocalTimeList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceTimes(
+                    this.times.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

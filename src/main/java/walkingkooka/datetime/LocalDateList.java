@@ -74,12 +74,15 @@ public final class LocalDateList extends AbstractList<LocalDate>
     @Override
     public LocalDateList subList(final int from,
                                  final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceDates(
-                this.dates.subList(
-                    from,
-                    to
+        return (LocalDateList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceDates(
+                    this.dates.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
