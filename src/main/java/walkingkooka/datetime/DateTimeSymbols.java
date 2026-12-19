@@ -19,9 +19,9 @@ package walkingkooka.datetime;
 
 import walkingkooka.ToStringBuilder;
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringList;
 import walkingkooka.collect.list.HasTsvStringList;
-import walkingkooka.collect.list.ImmutableList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.TsvStringList;
@@ -392,40 +392,40 @@ public final class DateTimeSymbols implements HasDateTimeSymbols,
 
     @Override
     public CsvStringList csvStringList() {
-        return this.toStringList(CsvStringList.EMPTY);
+        return this.toDelimiterStringList(CsvStringList.EMPTY);
     }
 
     // HasTsvStringList.................................................................................................
 
     @Override
     public TsvStringList tsvStringList() {
-        return this.toStringList(TsvStringList.EMPTY);
+        return this.toDelimiterStringList(TsvStringList.EMPTY);
     }
 
-    private <T extends ImmutableList<String>> T toStringList(final T empty) {
+    private <T extends DelimiterStringList> T toDelimiterStringList(final T empty) {
         return (T) (
             empty.concat(
-                toCsvOrTsvString(
+                toDelimiterStringList(
                     this.ampms,
                     empty
                 )
             ).concat(
-                toCsvOrTsvString(
+                toDelimiterStringList(
                     this.monthNames,
                     empty
                 )
             ).concat(
-                toCsvOrTsvString(
+                toDelimiterStringList(
                     this.monthNameAbbreviations,
                     empty
                 )
             ).concat(
-                toCsvOrTsvString(
+                toDelimiterStringList(
                     this.weekDayNames,
                     empty
                 )
             ).concat(
-                toCsvOrTsvString(
+                toDelimiterStringList(
                     this.weekDayNameAbbreviations,
                     empty
                 )
@@ -433,8 +433,8 @@ public final class DateTimeSymbols implements HasDateTimeSymbols,
         );
     }
 
-    private static String toCsvOrTsvString(final List<String> strings,
-                                           final ImmutableList<String> empty) {
+    private static String toDelimiterStringList(final List<String> strings,
+                                                final DelimiterStringList empty) {
         return (
             (HasText) (
                 empty.setElements(strings)
