@@ -21,13 +21,8 @@ import walkingkooka.ToStringBuilder;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
 import walkingkooka.collect.list.DelimiterStringList;
-import walkingkooka.collect.list.HasCsvStringList;
-import walkingkooka.collect.list.HasPipeStringList;
-import walkingkooka.collect.list.HasTsvStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.Lists;
-import walkingkooka.collect.list.PipeStringList;
-import walkingkooka.collect.list.StringLikeList;
-import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.props.HasProperties;
 import walkingkooka.props.Properties;
 import walkingkooka.props.PropertiesPath;
@@ -47,11 +42,9 @@ import java.util.Optional;
  * Holds the Locale related data for dates and times.
  */
 public final class DateTimeSymbols implements HasDateTimeSymbols,
-    HasCsvStringList,
-    HasPipeStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasProperties,
     HasText,
-    HasTsvStringList,
     TreePrintable {
 
     public final static int AMPM_COUNT_MIN = 2;
@@ -376,28 +369,14 @@ public final class DateTimeSymbols implements HasDateTimeSymbols,
             .text();
     }
 
-    // HasCsvStringList.................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
-    public CsvStringList csvStringList() {
-        return this.toDelimiterStringList(CsvStringList.EMPTY);
-    }
+    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
 
-    // HasPipeStringList................................................................................................
+        final T empty = delimiterSeparatedValuesKind.empty();
 
-    @Override
-    public PipeStringList pipeStringList() {
-        return this.toDelimiterStringList(PipeStringList.EMPTY);
-    }
-
-    // HasTsvStringList.................................................................................................
-
-    @Override
-    public TsvStringList tsvStringList() {
-        return this.toDelimiterStringList(TsvStringList.EMPTY);
-    }
-
-    private <T extends DelimiterStringList> T toDelimiterStringList(final T empty) {
         return (T) (
             empty.concat(
                 toDelimiterStringList(
