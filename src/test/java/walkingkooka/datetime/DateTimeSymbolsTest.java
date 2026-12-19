@@ -22,9 +22,7 @@ import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.DelimiterStringList;
-import walkingkooka.collect.list.HasCsvStringListTesting;
-import walkingkooka.collect.list.HasPipeStringListTesting;
-import walkingkooka.collect.list.HasTsvStringListTesting;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.PipeStringList;
 import walkingkooka.collect.list.SemiColonStringList;
@@ -50,11 +48,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class DateTimeSymbolsTest implements HashCodeEqualsDefinedTesting2<DateTimeSymbols>,
     HasDateTimeSymbolsTesting,
-    HasCsvStringListTesting,
-    HasPipeStringListTesting,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<DateTimeSymbols>,
     HasPropertiesTesting,
     HasTextTesting,
-    HasTsvStringListTesting,
     ParseStringTesting<DateTimeSymbols>,
     ToStringTesting,
     TreePrintableTesting,
@@ -681,7 +677,7 @@ public final class DateTimeSymbolsTest implements HashCodeEqualsDefinedTesting2<
         );
     }
 
-    // HasPipeStringList.................................................................................................
+    // HasPipeStringList................................................................................................
 
     @Test
     public void testPipeStringList() {
@@ -707,6 +703,31 @@ public final class DateTimeSymbolsTest implements HashCodeEqualsDefinedTesting2<
                 "\"Sunday\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\"\n" +
                 "\"Sun\tMon\tTu\tWed\tThu\tFri\tSat\""
         );
+    }
+
+    @Override
+    public void testCsvStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testPipeStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testSemiColonStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testTsvStringListAndCsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public DateTimeSymbols createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
+        return this.createObject();
     }
 
     // text..............................................................................................................
