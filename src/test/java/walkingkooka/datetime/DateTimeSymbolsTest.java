@@ -21,9 +21,12 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListTesting;
 import walkingkooka.collect.list.HasTsvStringListTesting;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.PipeStringList;
+import walkingkooka.collect.list.SemiColonStringList;
 import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.props.HasPropertiesTesting;
 import walkingkooka.props.Properties;
@@ -129,19 +132,19 @@ public final class DateTimeSymbolsTest implements HashCodeEqualsDefinedTesting2<
             .count();
     }
 
-    // fromCsvStringList................................................................................................
+    // fromDelimiterStringList..........................................................................................
 
     @Test
-    public void testFromCsvStringListWithNullFails() {
+    public void testFromDelimiterStringListWithhNullFails() {
         assertThrows(
             NullPointerException.class,
-            () -> DateTimeSymbols.fromCsvStringList(null)
+            () -> DateTimeSymbols.fromDelimiterStringList(null)
         );
     }
 
     @Test
-    public void testFromCsvStringListWithCsvStringList() {
-        this.fromCsvStringListAndCheck(
+    public void testFromDelimiterStringListWithhCsvStringList() {
+        this.fromDelimiterStringListAndCheck(
             CsvStringList.parse(
                 "\"am,pm\"\n" +
                     "\"January,February,March,April,May,June,July,August,September,October,November,December\"\n" +
@@ -154,37 +157,36 @@ public final class DateTimeSymbolsTest implements HashCodeEqualsDefinedTesting2<
     }
 
     @Test
-    public void testFromCsvStringListWithDateTimeSymbolsText() {
-        final DateTimeSymbols dateTimeSymbols = this.createObject();
-
-        this.fromCsvStringListAndCheck(
-            dateTimeSymbols.csvStringList(),
-            dateTimeSymbols
-        );
-    }
-
-    private void fromCsvStringListAndCheck(final CsvStringList strings,
-                                           final DateTimeSymbols expected) {
-        this.checkEquals(
-            expected,
-            DateTimeSymbols.fromCsvStringList(strings),
-            strings::toString
-        );
-    }
-
-    // fromTsvStringList................................................................................................
-
-    @Test
-    public void testFromTsvStringListWithNullFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> DateTimeSymbols.fromTsvStringList(null)
+    public void testFromDelimiterStringListWithPipeStringList() {
+        this.fromDelimiterStringListAndCheck(
+            PipeStringList.parse(
+                "\"am|pm\"\n" +
+                    "\"January|February|March|April|May|June|July|August|September|October|November|December\"\n" +
+                    "\"Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec\"\n" +
+                    "\"Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday\"\n" +
+                    "\"Sun|Mon|Tu|Wed|Thu|Fri|Sat\""
+            ),
+            this.createObject()
         );
     }
 
     @Test
-    public void testFromTsvStringListWithTsvStringList() {
-        this.fromTsvStringListAndCheck(
+    public void testFromDelimiterStringListWithSemiColonStringList() {
+        this.fromDelimiterStringListAndCheck(
+            SemiColonStringList.parse(
+                "\"am;pm\"\n" +
+                    "\"January;February;March;April;May;June;July;August;September;October;November;December\"\n" +
+                    "\"Jan;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec\"\n" +
+                    "\"Sunday;Monday;Tuesday;Wednesday;Thursday;Friday;Saturday\"\n" +
+                    "\"Sun;Mon;Tu;Wed;Thu;Fri;Sat\""
+            ),
+            this.createObject()
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithTsvStringList() {
+        this.fromDelimiterStringListAndCheck(
             TsvStringList.parse(
                 "\"am\tpm\"\n" +
                     "\"January\tFebruary\tMarch\tApril\tMay\tJune\tJuly\tAugust\tSeptember\tOctober\tNovember\tDecember\"\n" +
@@ -197,21 +199,21 @@ public final class DateTimeSymbolsTest implements HashCodeEqualsDefinedTesting2<
     }
 
     @Test
-    public void testFromTsvStringListWithDateTimeSymbolsText() {
+    public void testFromDelimiterStringListWithhDateTimeSymbolsCsvStringList() {
         final DateTimeSymbols dateTimeSymbols = this.createObject();
 
-        this.fromTsvStringListAndCheck(
-            dateTimeSymbols.tsvStringList(),
+        this.fromDelimiterStringListAndCheck(
+            dateTimeSymbols.csvStringList(),
             dateTimeSymbols
         );
     }
 
-    private void fromTsvStringListAndCheck(final TsvStringList strings,
-                                           final DateTimeSymbols expected) {
+    private void fromDelimiterStringListAndCheck(final DelimiterStringList list,
+                                                 final DateTimeSymbols expected) {
         this.checkEquals(
             expected,
-            DateTimeSymbols.fromTsvStringList(strings),
-            strings::toString
+            DateTimeSymbols.fromDelimiterStringList(list),
+            list::toString
         );
     }
     
