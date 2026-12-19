@@ -23,6 +23,7 @@ import walkingkooka.ToStringTesting;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListTesting;
+import walkingkooka.collect.list.HasPipeStringListTesting;
 import walkingkooka.collect.list.HasTsvStringListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.PipeStringList;
@@ -50,6 +51,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class DateTimeSymbolsTest implements HashCodeEqualsDefinedTesting2<DateTimeSymbols>,
     HasDateTimeSymbolsTesting,
     HasCsvStringListTesting,
+    HasPipeStringListTesting,
     HasPropertiesTesting,
     HasTextTesting,
     HasTsvStringListTesting,
@@ -676,6 +678,20 @@ public final class DateTimeSymbolsTest implements HashCodeEqualsDefinedTesting2<
                 "\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\"\n" +
                 "\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\n" +
                 "\"Sun,Mon,Tu,Wed,Thu,Fri,Sat\""
+        );
+    }
+
+    // HasPipeStringList.................................................................................................
+
+    @Test
+    public void testPipeStringList() {
+        this.pipeStringListAndCheck(
+            this.createObject(),
+            "\"am|pm\"\n" +
+                "\"January|February|March|April|May|June|July|August|September|October|November|December\"\n" +
+                "\"Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec\"\n" +
+                "\"Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday\"\n" +
+                "\"Sun|Mon|Tu|Wed|Thu|Fri|Sat\""
         );
     }
 

@@ -22,8 +22,11 @@ import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
 import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringList;
+import walkingkooka.collect.list.HasPipeStringList;
 import walkingkooka.collect.list.HasTsvStringList;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.PipeStringList;
+import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.props.HasProperties;
 import walkingkooka.props.Properties;
@@ -45,6 +48,7 @@ import java.util.Optional;
  */
 public final class DateTimeSymbols implements HasDateTimeSymbols,
     HasCsvStringList,
+    HasPipeStringList,
     HasProperties,
     HasText,
     HasTsvStringList,
@@ -377,6 +381,13 @@ public final class DateTimeSymbols implements HasDateTimeSymbols,
     @Override
     public CsvStringList csvStringList() {
         return this.toDelimiterStringList(CsvStringList.EMPTY);
+    }
+
+    // HasPipeStringList................................................................................................
+
+    @Override
+    public PipeStringList pipeStringList() {
+        return this.toDelimiterStringList(PipeStringList.EMPTY);
     }
 
     // HasTsvStringList.................................................................................................
