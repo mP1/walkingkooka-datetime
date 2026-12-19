@@ -52,7 +52,7 @@ public final class DateTimeSymbolsList extends AbstractList<DateTimeSymbols>
             csvStringList,
             (final String string) -> CharSequences.isNullOrEmpty(string) ?
                 null :
-                DateTimeSymbols.fromCsvStringList(
+                DateTimeSymbols.fromDelimiterStringList(
                     CsvStringList.parse(string)
                 )
         );
@@ -63,7 +63,7 @@ public final class DateTimeSymbolsList extends AbstractList<DateTimeSymbols>
 
         return fromStringLikeList(
             tsvStringList,
-            (final String string) -> DateTimeSymbols.fromTsvStringList(
+            (final String string) -> DateTimeSymbols.fromDelimiterStringList(
                 TsvStringList.parse(string)
             )
         );
