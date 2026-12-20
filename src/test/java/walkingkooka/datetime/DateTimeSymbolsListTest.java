@@ -19,8 +19,7 @@ package walkingkooka.datetime;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTesting;
-import walkingkooka.collect.list.HasTsvStringListTesting;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.TsvStringList;
@@ -34,8 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class DateTimeSymbolsListTest implements ImmutableListTesting<DateTimeSymbolsList, DateTimeSymbols>,
     HasDateTimeSymbolsTesting,
-    HasCsvStringListTesting,
-    HasTsvStringListTesting,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<DateTimeSymbolsList>,
     HasMultiLineTextTesting {
 
     // fromCsvStringList................................................................................................
@@ -271,9 +269,7 @@ public final class DateTimeSymbolsListTest implements ImmutableListTesting<DateT
     @Test
     public void testCsvStringListWithNotEmptyIncludesNull() {
         this.csvStringListAndCheck(
-            DateTimeSymbolsList.EMPTY.concat(DATE_TIME_SYMBOLS)
-                .concat(null)
-                .concat(DIFFERENT_DATE_TIME_SYMBOLS),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
             "\"\"\"am,pm\"\",\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\",\"\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\"\",\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\",\"\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\"\"\n" +
                 "\n" +
                 "\"\"\"AM,PM\"\",\"\"January,February,March,April,May,June,July,August,September,October,November,December\"\",\"\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\"\",\"\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\"\",\"\"Sun,Mon,Tue,Wed,Thu,Fri,Sat\"\"\"\n"
@@ -314,9 +310,7 @@ public final class DateTimeSymbolsListTest implements ImmutableListTesting<DateT
     @Test
     public void testTsvStringListWithNotEmptyIncludesNull() {
         this.tsvStringListAndCheck(
-            DateTimeSymbolsList.EMPTY.concat(DATE_TIME_SYMBOLS)
-                .concat(null)
-                .concat(DIFFERENT_DATE_TIME_SYMBOLS),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
             "\"\"\"am\tpm\"\"\t\"\"January\tFebruary\tMarch\tApril\tMay\tJune\tJuly\tAugust\tSeptember\tOctober\tNovember\tDecember\"\"\t\"\"Jan.\tFeb.\tMar.\tApr.\tMay\tJun.\tJul.\tAug.\tSep.\tOct.\tNov.\tDec.\"\"\t\"\"Sunday\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\"\"\t\"\"Sun.\tMon.\tTue.\tWed.\tThu.\tFri.\tSat.\"\"\"\n" +
                 "\n" +
                 "\"\"\"AM\tPM\"\"\t\"\"January\tFebruary\tMarch\tApril\tMay\tJune\tJuly\tAugust\tSeptember\tOctober\tNovember\tDecember\"\"\t\"\"Jan\tFeb\tMar\tApr\tMay\tJun\tJul\tAug\tSep\tOct\tNov\tDec\"\"\t\"\"Sunday\tMonday\tTuesday\tWednesday\tThursday\tFriday\tSaturday\"\"\t\"\"Sun\tMon\tTue\tWed\tThu\tFri\tSat\"\"\"\n"
@@ -332,6 +326,33 @@ public final class DateTimeSymbolsListTest implements ImmutableListTesting<DateT
             "\"am,pm\",\"January,February,March,April,May,June,July,August,September,October,November,December\",\"Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec.\",\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\",\"Sun.,Mon.,Tue.,Wed.,Thu.,Fri.,Sat.\"\n" +
                 "\"AM,PM\",\"January,February,March,April,May,June,July,August,September,October,November,December\",\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\",\"Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\",\"Sun,Mon,Tue,Wed,Thu,Fri,Sat\""
         );
+    }
+
+    @Override
+    public void testCsvStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testPipeStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testSemiColonStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testTsvStringListAndCsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public DateTimeSymbolsList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
+        return DateTimeSymbolsList.EMPTY.concat(DATE_TIME_SYMBOLS)
+            .concat(null)
+            .concat(DIFFERENT_DATE_TIME_SYMBOLS);
     }
 
     // HasMultiLineText.................................................................................................
