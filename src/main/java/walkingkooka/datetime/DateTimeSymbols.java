@@ -83,7 +83,7 @@ public final class DateTimeSymbols implements HasDateTimeSymbols,
         );
     }
 
-    public static DateTimeSymbols fromDelimiterStringList(final DelimiterStringList list) {
+    public static DateTimeSymbols fromDelimiterStringList(final DelimiterStringList<?> list) {
         Objects.requireNonNull(list, "list");
 
         final int tokenCount = list.size();
@@ -372,7 +372,7 @@ public final class DateTimeSymbols implements HasDateTimeSymbols,
     // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
-    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+    public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
         Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
 
         final T empty = delimiterSeparatedValuesKind.empty();

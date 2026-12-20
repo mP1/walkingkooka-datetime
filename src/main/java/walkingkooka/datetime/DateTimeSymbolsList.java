@@ -18,8 +18,9 @@
 package walkingkooka.datetime;
 
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringList;
-import walkingkooka.collect.list.HasTsvStringList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
@@ -41,8 +42,7 @@ import java.util.stream.Collectors;
  */
 public final class DateTimeSymbolsList extends AbstractList<DateTimeSymbols>
     implements ImmutableListDefaults<DateTimeSymbolsList, DateTimeSymbols>,
-    HasCsvStringList,
-    HasTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasMultiLineText {
 
     public static DateTimeSymbolsList fromCsvStringList(final CsvStringList csvStringList) {
@@ -139,30 +139,23 @@ public final class DateTimeSymbolsList extends AbstractList<DateTimeSymbols>
 
     private final List<DateTimeSymbols> list;
 
-    // HasCsvStringList.................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
-    public CsvStringList csvStringList() {
-        return CsvStringList.makeCsvStringList(
-            this,
-            (final DateTimeSymbols dateTimeSymbols) -> null != dateTimeSymbols ?
-                dateTimeSymbols.csvStringList()
-                    .text() :
-                ""
-        ).setAllLineBreaks();
-    }
+    public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
 
-    // HasTsvStringList.................................................................................................
-
-    @Override
-    public TsvStringList tsvStringList() {
-        return TsvStringList.makeTsvStringList(
-            this,
-            (final DateTimeSymbols dateTimeSymbols) -> null != dateTimeSymbols ?
-                dateTimeSymbols.tsvStringList()
-                    .text() :
-                ""
-        ).setAllLineBreaks();
+        final T list = (T) delimiterSeparatedValuesKind.empty()
+            .setElements(
+                this.stream()
+                    .map(
+                        (final DateTimeSymbols dateTimeSymbols) -> null != dateTimeSymbols ?
+                            dateTimeSymbols.toDelimiterStringList(delimiterSeparatedValuesKind)
+                                .text() :
+                            ""
+                    ).collect(Collectors.toList())
+            );
+        return list.setAllLineBreaks();
     }
 
     // HasMultiLineText.................................................................................................
