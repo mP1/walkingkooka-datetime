@@ -19,10 +19,10 @@ package walkingkooka.datetime;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
-import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.text.HasMultiLineTextTesting;
 
 import java.text.DateFormatSymbols;
@@ -36,89 +36,88 @@ public final class DateTimeSymbolsListTest implements ImmutableListTesting<DateT
     HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<DateTimeSymbolsList>,
     HasMultiLineTextTesting {
 
-    // fromCsvStringList................................................................................................
+    // fromDelimiterStringList..........................................................................................
 
     @Test
-    public void testFromCsvStringListWithNullFails() {
+    public void testFromDelimiterStringListWithNullFails() {
         assertThrows(
             NullPointerException.class,
-            () -> DateTimeSymbolsList.fromCsvStringList(null)
+            () -> DateTimeSymbolsList.fromDelimiterStringList(null)
         );
     }
 
     @Test
-    public void testFromCsvStringListWithEmpty() {
-        this.fromCsvStringListAndCheck(
+    public void testFromDelimiterStringListWithEmpty() {
+        this.fromDelimiterStringListAndCheck(
             CsvStringList.EMPTY,
             DateTimeSymbolsList.EMPTY
         );
     }
 
     @Test
-    public void testFromCsvStringListWithNotEmpty() {
+    public void testFromDelimiterStringListWithCsvStringList() {
         final DateTimeSymbolsList list = DateTimeSymbolsList.EMPTY.concat(DATE_TIME_SYMBOLS)
             .concat(DIFFERENT_DATE_TIME_SYMBOLS);
 
-        this.fromCsvStringListAndCheck(
+        this.fromDelimiterStringListAndCheck(
             list.csvStringList(),
             list
         );
     }
 
     @Test
-    public void testFromCsvStringListWithIncludesNull() {
+    public void testFromDelimiterStringListWithCsvStringListIncludesNull() {
         final DateTimeSymbolsList list = DateTimeSymbolsList.EMPTY.concat(DATE_TIME_SYMBOLS)
             .concat(null)
             .concat(DIFFERENT_DATE_TIME_SYMBOLS);
 
-        this.fromCsvStringListAndCheck(
+        this.fromDelimiterStringListAndCheck(
             list.csvStringList(),
             list
         );
     }
 
-    private void fromCsvStringListAndCheck(final CsvStringList csvStringList,
-                                           final DateTimeSymbolsList expected) {
-        this.checkEquals(
-            expected,
-            DateTimeSymbolsList.fromCsvStringList(csvStringList)
-        );
-    }
-
-    // fromTsvStringList................................................................................................
-
     @Test
-    public void testFromTsvStringListWithNullFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> DateTimeSymbolsList.fromTsvStringList(null)
-        );
-    }
-
-    @Test
-    public void testFromTsvStringListWithEmpty() {
-        this.fromTsvStringListAndCheck(
-            TsvStringList.EMPTY,
-            DateTimeSymbolsList.EMPTY
-        );
-    }
-
-    @Test
-    public void testFromTsvStringListWithNotEmpty() {
+    public void testFromDelimiterStringListWithPipeStringListIncludesNull() {
         final DateTimeSymbolsList list = DateTimeSymbolsList.EMPTY.concat(DATE_TIME_SYMBOLS)
+            .concat(null)
             .concat(DIFFERENT_DATE_TIME_SYMBOLS);
 
-        this.fromTsvStringListAndCheck(
+        this.fromDelimiterStringListAndCheck(
+            list.pipeStringList(),
+            list
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithSemiColonStringListIncludesNull() {
+        final DateTimeSymbolsList list = DateTimeSymbolsList.EMPTY.concat(DATE_TIME_SYMBOLS)
+            .concat(null)
+            .concat(DIFFERENT_DATE_TIME_SYMBOLS);
+
+        this.fromDelimiterStringListAndCheck(
+            list.semiColonStringList(),
+            list
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithTsvStringListIncludesNull() {
+        final DateTimeSymbolsList list = DateTimeSymbolsList.EMPTY.concat(DATE_TIME_SYMBOLS)
+            .concat(null)
+            .concat(DIFFERENT_DATE_TIME_SYMBOLS);
+
+        this.fromDelimiterStringListAndCheck(
             list.tsvStringList(),
             list
         );
     }
 
-    private void fromTsvStringListAndCheck(final TsvStringList tsvStringList,
-                                           final DateTimeSymbolsList expected) {
+    private void fromDelimiterStringListAndCheck(final DelimiterStringList<?> delimiterStringList,
+                                                 final DateTimeSymbolsList expected) {
         this.checkEquals(
             expected,
-            DateTimeSymbolsList.fromTsvStringList(tsvStringList)
+            DateTimeSymbolsList.fromDelimiterStringList(delimiterStringList)
         );
     }
 
