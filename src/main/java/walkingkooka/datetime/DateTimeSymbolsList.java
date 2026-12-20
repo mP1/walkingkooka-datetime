@@ -17,14 +17,11 @@
 
 package walkingkooka.datetime;
 
-import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
 import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
-import walkingkooka.collect.list.StringLikeList;
-import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.HasMultiLineText;
 import walkingkooka.text.MultiLineText;
@@ -34,7 +31,6 @@ import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -45,38 +41,19 @@ public final class DateTimeSymbolsList extends AbstractList<DateTimeSymbols>
     HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasMultiLineText {
 
-    public static DateTimeSymbolsList fromCsvStringList(final CsvStringList csvStringList) {
-        Objects.requireNonNull(csvStringList, "csvStringList");
+    public static DateTimeSymbolsList fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList) {
+        Objects.requireNonNull(delimiterStringList, "delimiterStringList");
 
-        return fromStringLikeList(
-            csvStringList,
-            (final String string) -> CharSequences.isNullOrEmpty(string) ?
-                null :
-                DateTimeSymbols.fromDelimiterStringList(
-                    CsvStringList.parse(string)
-                )
-        );
-    }
+        final DelimiterSeparatedValuesKind<?> kind = delimiterStringList.delimiterSeparatedValuesKind();
 
-    public static DateTimeSymbolsList fromTsvStringList(final TsvStringList tsvStringList) {
-        Objects.requireNonNull(tsvStringList, "tsvStringList");
-
-        return fromStringLikeList(
-            tsvStringList,
-            (final String string) -> DateTimeSymbols.fromDelimiterStringList(
-                TsvStringList.parse(string)
-            )
-        );
-    }
-
-    private static DateTimeSymbolsList fromStringLikeList(final StringLikeList stringLikeList,
-                                                          final Function<String, DateTimeSymbols> parser) {
         return EMPTY.setElements(
-            stringLikeList.stream()
+            delimiterStringList.stream()
                 .map(
                     (final String string) -> CharSequences.isNullOrEmpty(string) ?
                     null :
-                    parser.apply(string)
+                    DateTimeSymbols.fromDelimiterStringList(
+                        kind.parse(string)
+                    )
                 ).collect(Collectors.toList())
         );
     }
