@@ -93,10 +93,16 @@ public interface DateTimeContextTesting extends HasLocaleTesting,
 
     default void twoDigitYearAndCheck(final DateTimeContext context,
                                       final int twoDigitYear) {
+        final int actual = context.twoDigitYear();
+        this.checkEquals(
+            twoDigitYear,
+            actual,
+            () -> "twoDigitYear " + context
+        );
         this.checkEquals(
             true,
-            twoDigitYear >= 0 && twoDigitYear <= 100,
-            () -> "twoDigitYear " + twoDigitYear + " " + context
+            actual >= 0 && actual < 100,
+            () -> "twoDigitYear " + actual + " " + context
         );
     }
 
